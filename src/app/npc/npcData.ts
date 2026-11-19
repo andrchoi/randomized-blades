@@ -302,7 +302,7 @@ export const traitsList: string[] = flattenTable(traitsTable);
 
 export const interestsTable: RollTableEntry<string>[] = [
   ["fine whiskey, wine, beer", "fine food, restaurants", "fine clothes, jewelry, furs", "fine arts, opera, theater", "painting, drawing, sculpture", "history, legends"],
-  ["architecture, furnishings", "poetry, novels, writing", "pit-fighting, duels", "forgotten gods", "chruch of ecstasy", "path of echoes"],
+  ["architecture, furnishings", "poetry, novels, writing", "pit-fighting, duels", "forgotten gods", "Church of Ecstasy", "Path of Echoes"],
   ["Weeping Lady, charity", "antiques, artifacts, curios", "horses, riding", "gadgets, new technology", "weapons collector", "music, instruments, dance"],
   ["hunting, shooting", "cooking, gardening", "gambling, cards, dice", "natural philosophy", "drugs, essences, tobacco", "lovers, romance, trysts"],
   ["parties, social events", "exploration, adventure", "pets (birds, dogs, cats)", "craft (leatherwork, etc.)", "ships, boating", "politics, journalism"],
