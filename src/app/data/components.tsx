@@ -41,7 +41,7 @@ export function RollerControls({
 
     return (
         <View style={{ alignItems: "center", padding: 20, gap: 10 }}>
-            <Button title={"Roll new " + buttonTitle} onPress={handleRandomize} />
+            <Button title={buttonTitle} onPress={handleRandomize} />
             <View style={{ flexDirection: 'row', gap: 10, padding: 20 }}>
                 <Button title="Lock All" onPress={handleLockAll} />
                 <Button title="Unlock All" onPress={handleUnlockAll} />
@@ -95,11 +95,6 @@ const generateSavedCard = (fields: Record<string, Field>, cardFormat?: ReactElem
 
     if (cardFormat) {
         formattedContent = cardFormat
-        // formattedContent = cardFormat.replace(/\{([^}]+)\}/g, (match, key) => {
-        //     const trimmedKey = key.trim();
-        //     const field = fields[trimmedKey];
-        //     return field ? (field.value || "(empty)") : match;
-        // });
     } else {
         formattedContent = <div>
             {Object.entries(fields)
@@ -140,7 +135,8 @@ export function SavedTextCardManager({
 
     const styles = StyleSheet.create({
         container: {
-            width: '100%',
+            width: '80%',
+            alignSelf: 'center',
         },
         buttonWrapper: {
             alignSelf: 'center',

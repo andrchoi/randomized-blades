@@ -12,7 +12,7 @@ function NPCRoller() {
         gender: { ...useLockableField("(Gender)"), rollTable: genderTable },
         look: { ...useLockableField("(Look)"), rollTable: looksTable },
         style: { ...useLockableField("(Style)"), rollTable: styleTable },
-        strangeTraits: { ...useLockableField("(Trait)"), rollTable: strangeTraits },
+        strangeTraits: { ...useLockableField("(Demonic Trait)"), rollTable: strangeTraits },
         profession: { ...useLockableField("(Profession)"), rollTable: professionsTable },
         goals: { ...useLockableField("(Goal)"), rollTable: goalsTable },
         methods: { ...useLockableField("(Method)"), rollTable: methodsTable },
@@ -36,7 +36,7 @@ function NPCRoller() {
             {fields.heritage.value === HERITAGES.Tycherosi && (
                 <>
                     {"As a Tycherosi, "}
-                    <strong>{fields.firstName.value}</strong>
+                    {fields.firstName.value}
                     {"'s strange bloodline manifests in: "}
                     <strong>{fields.strangeTraits.value}</strong>
                 </>
@@ -58,8 +58,8 @@ function NPCRoller() {
         </div>
 
     return (
-        <View>
-            <RollerControls fields={fields} buttonTitle="NPC" />
+        <View style={{ width: '90%', alignSelf: 'center' }}>
+            <RollerControls fields={fields} buttonTitle="Roll new NPC" />
 
             <View style={styles.container}>
                 {itemPicker(fNames, fields.firstName)}
