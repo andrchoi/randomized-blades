@@ -1,4 +1,3 @@
-import { Host } from "@expo/ui";
 import { ScrollView, StyleSheet, Text, View } from "react-native";
 import { itemPicker, RollerControls, SavedTextCardManager } from "../data/components";
 import { useLockableField } from "../data/helpers";
@@ -72,9 +71,6 @@ export default function NPC() {
 };
 
 const styles = StyleSheet.create({
-    screen: {
-        flex: 1,
-    },
     container: {
         flexDirection: 'row',
         flexWrap: 'wrap',
