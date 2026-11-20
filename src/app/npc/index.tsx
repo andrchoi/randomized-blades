@@ -1,5 +1,5 @@
 import { Host } from "@expo/ui";
-import { StyleSheet, Text, View } from "react-native";
+import { ScrollView, StyleSheet, Text, View } from "react-native";
 import { itemPicker, RollerControls, SavedTextCardManager } from "../data/components";
 import { useLockableField } from "../data/helpers";
 import { fNames, gendersList, genderTable, goalsList, goalsTable, HERITAGES, heritagesList, heritageTable, interestsList, interestsTable, lNames, looksList, looksTable, methodsList, methodsTable, professionsList, professionsTable, quirksList, quirksTable, strangeTraits, styleTable, traitsList, traitsTable } from "./npcData";
@@ -30,7 +30,7 @@ function NPCRoller() {
         `${fields.firstName.value} presents as ${fields.traits.value}, is interested in ${fields.interests.value}, and has/is ${fields.quirks.value}`;
 
     return (
-        <View style={{ width: '90%', alignSelf: 'center' }}>
+        <View style={{ width: '90%', alignSelf: 'center', paddingBottom: '5em' }}>
             <RollerControls fields={fields} itemTypeKey="NPC" />
 
             <View style={styles.container}>
@@ -65,13 +65,16 @@ function NPCRoller() {
 
 export default function NPC() {
     return (
-        <Host>
+        <ScrollView>
             <NPCRoller />
-        </Host>
+        </ScrollView>
     )
 };
 
 const styles = StyleSheet.create({
+    screen: {
+        flex: 1,
+    },
     container: {
         flexDirection: 'row',
         flexWrap: 'wrap',
