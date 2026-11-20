@@ -26,7 +26,7 @@ function NPCRoller() {
         `${fields.heritage.value === HERITAGES.Tycherosi
             ? `As a Tycherosi, ${fields.firstName.value}'s strange bloodline manifests in: ${fields.strangeTraits.value}. `
             : ""}` +
-        `\n\n ${fields.firstName.value}'s profession is ${fields.profession.value}, has goals related to ${fields.goals.value} and their preferred method is ${fields.methods.value}. ` +
+        `\n\n${fields.firstName.value}'s profession is ${fields.profession.value}, has goals related to ${fields.goals.value} and their preferred method is ${fields.methods.value}. ` +
         `${fields.firstName.value} presents as ${fields.traits.value}, is interested in ${fields.interests.value}, and has/is ${fields.quirks.value}`;
 
     return (

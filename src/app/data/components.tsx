@@ -191,7 +191,8 @@ export function SavedTextCardManager({
                         <i style={{ position: 'absolute', top: 4, left: 4 }}>
                             {`Saved at ${item.timestamp}`}
                         </i>
-                        {item.formattedContent}
+                        {/* // render the formattedContent (string) of the saved card, and convert it to properly display HTML tags */}
+                        <Text>{item.formattedContent}</Text>
                     </View>
                 )}
             />
