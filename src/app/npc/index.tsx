@@ -21,45 +21,17 @@ function NPCRoller() {
         quirks: { ...useLockableField("(Quirk)"), rollTable: quirksTable }
     };
 
-    let npcCardString =
-        <div>
-            <strong>{fields.firstName.value} {fields.lastName.value}</strong>
-            {" is a(n) "}
-            <strong>{fields.gender.value}</strong>
-            {" "}
-            <strong>{fields.heritage.value}</strong>
-            {", with "}
-            <strong>{fields.look.value}</strong>
-            {" looks and styles with "}
-            <strong>{fields.style.value}</strong>
-            {". "}
-            {fields.heritage.value === HERITAGES.Tycherosi && (
-                <>
-                    {"As a Tycherosi, "}
-                    {fields.firstName.value}
-                    {"'s strange bloodline manifests in: "}
-                    <strong>{fields.strangeTraits.value}</strong>
-                </>
-            )}
-            <br />
-            {fields.firstName.value}
-            {"'s profession is "}
-            <strong>{fields.profession.value}</strong>
-            {", has goals related to "}
-            <strong>{fields.goals.value}</strong>
-            {" and their preferred method is "}
-            <strong>{fields.methods.value}</strong>
-            {". " + fields.firstName.value + " presents as "}
-            <strong>{fields.traits.value}</strong>
-            {", is interested in "}
-            <strong>{fields.interests.value}</strong>
-            {", and has/is "}
-            <strong>{fields.quirks.value}</strong>
-        </div>
+    const npcCardString: string =
+        `${fields.firstName.value} ${fields.lastName.value} is a(n) ${fields.gender.value} ${fields.heritage.value}, with ${fields.look.value} looks and styles with ${fields.style.value}. ` +
+        `${fields.heritage.value === HERITAGES.Tycherosi
+            ? `As a Tycherosi, ${fields.firstName.value}'s strange bloodline manifests in: ${fields.strangeTraits.value}. `
+            : ""}` +
+        `\n\n ${fields.firstName.value}'s profession is ${fields.profession.value}, has goals related to ${fields.goals.value} and their preferred method is ${fields.methods.value}. ` +
+        `${fields.firstName.value} presents as ${fields.traits.value}, is interested in ${fields.interests.value}, and has/is ${fields.quirks.value}`;
 
     return (
         <View style={{ width: '90%', alignSelf: 'center' }}>
-            <RollerControls fields={fields} buttonTitle="Roll new NPC" />
+            <RollerControls fields={fields} itemTypeKey="NPC" />
 
             <View style={styles.container}>
                 {itemPicker(fNames, fields.firstName)}
@@ -86,7 +58,7 @@ function NPCRoller() {
                 </Text>
             </View>
 
-            <SavedTextCardManager fields={fields} buttonTitle="Save NPC" cardFormat={npcCardString} />
+            <SavedTextCardManager fields={fields} itemTypeKey="NPC" cardFormat={npcCardString} />
         </View>
     )
 };

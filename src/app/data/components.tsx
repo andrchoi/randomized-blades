@@ -2,6 +2,7 @@ import { Picker, Switch, Text } from "@expo/ui";
 import { Dispatch, ReactElement, SetStateAction, useState } from "react";
 import { Button, FlatList, StyleSheet, View } from "react-native";
 import { rollOnTable } from "./chance";
+import { clearSavedCards, getSavedCards, prependSavedCard, removeSavedCard } from "./storage";
 
 interface Field {
     locked: boolean;
@@ -13,8 +14,8 @@ interface Field {
 
 interface FieldControlProps {
     fields: Record<string, Field>;
-    buttonTitle?: string;
-    cardFormat?: ReactElement;
+    itemTypeKey?: string;
+    cardFormat?: string;
 }
 
 export const randomizeFields = (fields: Record<string, Field>) => {
@@ -33,7 +34,7 @@ export const setFieldLocks = (fields: Record<string, Field>, shouldLock: boolean
 
 export function RollerControls({
     fields,
-    buttonTitle = "Roll New"
+    itemTypeKey = "Item"
 }: FieldControlProps) {
     const handleRandomize = () => randomizeFields(fields);
     const handleLockAll = () => setFieldLocks(fields, true);
@@ -41,7 +42,7 @@ export function RollerControls({
 
     return (
         <View style={{ alignItems: "center", padding: 20, gap: 10 }}>
-            <Button title={buttonTitle} onPress={handleRandomize} />
+            <Button title={"Roll New " + itemTypeKey} onPress={handleRandomize} />
             <View style={{ flexDirection: 'row', gap: 10, padding: 20 }}>
                 <Button title="Lock All" onPress={handleLockAll} />
                 <Button title="Unlock All" onPress={handleUnlockAll} />
@@ -84,23 +85,22 @@ export function itemPicker(
 }
 
 
-interface SavedCard {
+export interface SavedCard {
     id: string;
     timestamp: string;
-    formattedContent: ReactElement;
+    formattedContent: string;
 }
 
-const generateSavedCard = (fields: Record<string, Field>, cardFormat?: ReactElement): SavedCard => {
-    let formattedContent = <div />;
+const generateSavedCard = (fields: Record<string, Field>, cardFormat?: string): SavedCard => {
+    let formattedContent = "";
 
     if (cardFormat) {
         formattedContent = cardFormat
     } else {
-        formattedContent = <div>
-            {Object.entries(fields)
+        formattedContent =
+            Object.entries(fields)
                 .map(([key, field]) => `${key}: ${field.value || "(empty)"}`)
-                .join('\n')}
-        </div>
+                .join('\n')
     }
 
     return {
@@ -119,19 +119,32 @@ const removeCardById = (
 
 export function SavedTextCardManager({
     fields,
-    buttonTitle = "Roll New",
+    itemTypeKey = "Item",
     cardFormat
 }: FieldControlProps) {
     const [savedCards, setSavedCards] = useState<SavedCard[]>([]);
+    const storageKey = "saved" + itemTypeKey + "s";
+
+    // get saved cards from AsyncStorage when the component mounts
+    useState(() => {
+        getSavedCards(storageKey).then((cards) => setSavedCards(cards));
+    });
 
     const handleSave = () => {
         const newCard = generateSavedCard(fields, cardFormat);
         setSavedCards((prevCards) => [newCard, ...prevCards]);
+        prependSavedCard(storageKey, newCard);
     };
 
     const handleDelete = (id: string) => {
         removeCardById(id, setSavedCards);
+        removeSavedCard(storageKey, id);
     };
+
+    const handleClear = () => {
+        setSavedCards([]);
+        clearSavedCards(storageKey);
+    }
 
     const styles = StyleSheet.create({
         container: {
@@ -140,7 +153,7 @@ export function SavedTextCardManager({
         },
         buttonWrapper: {
             alignSelf: 'center',
-            marginBottom: 10,
+            margin: 10,
         },
         listContainer: {
             gap: 8,
@@ -163,7 +176,7 @@ export function SavedTextCardManager({
     return (
         <View style={styles.container}>
             <View style={styles.buttonWrapper}>
-                <Button title={buttonTitle} onPress={handleSave} />
+                <Button title={"Save " + itemTypeKey} onPress={handleSave} />
             </View>
 
             <FlatList
@@ -182,6 +195,14 @@ export function SavedTextCardManager({
                     </View>
                 )}
             />
+
+            <View style={styles.buttonWrapper}>
+                <Button
+                    title={"Clear saved " + itemTypeKey + "s"}
+                    color="#ff5252"
+                    onPress={handleClear}
+                />
+            </View>
         </View>
     );
 };
