@@ -1,9 +1,15 @@
-import { ScrollView, StyleSheet, Text, View } from "react-native";
+import { ScrollView, StyleSheet, Text, useColorScheme, View } from "react-native";
 import { itemPicker, RollerControls, SavedTextCardManager } from "../data/components";
 import { useLockableField } from "../data/helpers";
 import { fNames, gendersList, genderTable, goalsList, goalsTable, HERITAGES, heritagesList, heritageTable, interestsList, interestsTable, lNames, looksList, looksTable, methodsList, methodsTable, professionsList, professionsTable, quirksList, quirksTable, strangeTraits, styleTable, traitsList, traitsTable } from "./npcData";
 
 function NPCRoller() {
+    const colorScheme = useColorScheme();
+    const sentenceStyle = [
+        styles.sentence,
+        { color: colorScheme === "dark" ? "#fff" : "#000" },
+    ];
+
     const fields = {
         firstName: { ...useLockableField("(Name)"), rollTable: fNames },
         lastName: { ...useLockableField("(Family Name)"), rollTable: lNames },
@@ -38,18 +44,18 @@ function NPCRoller() {
             </View>
 
             <View style={styles.container}>
-                <Text style={styles.sentence}>
+                <Text style={sentenceStyle}>
                     {fields.firstName.value} {fields.lastName.value} is a(n) {itemPicker(gendersList, fields.gender)} {itemPicker(heritagesList, fields.heritage)},
                     with {itemPicker(looksList, fields.look)} looks and styles with {itemPicker(styleTable, fields.style)}.
                 </Text>
                 {(fields.heritage.value === HERITAGES.Tycherosi) &&
-                    <Text style={styles.sentence}>
+                    <Text style={sentenceStyle}>
                         As a {HERITAGES.Tycherosi}, {fields.firstName.value}'s strange bloodline manifests in: {itemPicker(strangeTraits, fields.strangeTraits)}
                     </Text>
                 }
             </View>
             <View style={styles.container}>
-                <Text style={styles.sentence}>
+                <Text style={sentenceStyle}>
                     {fields.firstName.value}'s profession is {itemPicker(professionsList, fields.profession)},
                     has goals related to {itemPicker(goalsList, fields.goals)} and their preferred method is {itemPicker(methodsList, fields.methods)}
                     . {fields.firstName.value} presents as {itemPicker(traitsList, fields.traits)}, is interested in {itemPicker(interestsList, fields.interests)},
@@ -63,8 +69,14 @@ function NPCRoller() {
 };
 
 export default function NPC() {
+    const colorScheme = useColorScheme();
+    const isDark = colorScheme === "dark";
+
     return (
-        <ScrollView>
+        <ScrollView
+            style={{ backgroundColor: isDark ? "#000" : "#fff" }}
+            contentContainerStyle={{ backgroundColor: isDark ? "#000" : "#fff" }}
+        >
             <NPCRoller />
         </ScrollView>
     )
