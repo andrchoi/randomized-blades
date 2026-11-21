@@ -200,7 +200,13 @@ export function SavedTextCardManager({
                         <View style={styles.deleteButtonWrapper}>
                             <Button title="✕" color="#ff5252" onPress={() => handleDelete(item.id)} />
                         </View>
-                        <Text style={{ position: 'absolute', top: 4, left: 4, fontStyle: 'italic' }}>
+                        <Text style={{ 
+                            position: 'absolute',
+                            top: 4,
+                            left: 4,
+                            fontStyle: 'italic',
+                            color: '#ccc',
+                        }}>
                             {`Saved at ${item.timestamp}`}
                         </Text>
                         <Text style={{ color: "#ccc" }}>{item.formattedContent}</Text>
