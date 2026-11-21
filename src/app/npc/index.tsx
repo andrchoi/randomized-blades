@@ -1,13 +1,12 @@
-import { ScrollView, StyleSheet, Text, useColorScheme, View } from "react-native";
+import { ScrollView, StyleSheet, Text, View } from "react-native";
 import { itemPicker, RollerControls, SavedTextCardManager } from "../data/components";
 import { useLockableField } from "../data/helpers";
 import { fNames, gendersList, genderTable, goalsList, goalsTable, HERITAGES, heritagesList, heritageTable, interestsList, interestsTable, lNames, looksList, looksTable, methodsList, methodsTable, professionsList, professionsTable, quirksList, quirksTable, strangeTraits, styleTable, traitsList, traitsTable } from "./npcData";
 
 function NPCRoller() {
-    const colorScheme = useColorScheme();
     const sentenceStyle = [
         styles.sentence,
-        { color: colorScheme === "dark" ? "#fff" : "#000" },
+        { color: "#fff" },
     ];
 
     const fields = {
@@ -69,13 +68,10 @@ function NPCRoller() {
 };
 
 export default function NPC() {
-    const colorScheme = useColorScheme();
-    const isDark = colorScheme === "dark";
-
     return (
         <ScrollView
-            style={{ backgroundColor: isDark ? "#000" : "#fff" }}
-            contentContainerStyle={{ backgroundColor: isDark ? "#000" : "#fff" }}
+            style={{ backgroundColor: "#000" }}
+            contentContainerStyle={{ backgroundColor: "#000" }}
         >
             <NPCRoller />
         </ScrollView>
