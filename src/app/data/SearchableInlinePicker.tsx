@@ -1,4 +1,4 @@
-import { Switch } from '@expo/ui';
+import { Host, Switch } from '@expo/ui';
 import React, { Dispatch, SetStateAction, useMemo, useState } from 'react';
 import {
     FlatList,
@@ -67,9 +67,14 @@ export function SearchableInlinePicker({
                 autoCorrect={false}
                 autoCapitalize="none"
             />
-            <View style={{ flexDirection: "row", alignItems: "center", padding: 5 }}>
-                <Switch value={field.locked} onValueChange={field.setLocked} />
-                <Text>🔒</Text>
+            <View style={styles.lockControl}>
+                <Host matchContents>
+                    <Switch
+                        value={field.locked}
+                        onValueChange={field.setLocked}
+                    />
+                </Host>
+                <Text style={styles.lockIcon}>🔒</Text>
             </View>
 
             {isOpen && (
@@ -103,6 +108,16 @@ export function SearchableInlinePicker({
 }
 
 const styles = StyleSheet.create({
+    lockControl: {
+        flexDirection: 'row',
+        alignItems: 'center',
+        alignSelf: 'flex-start',
+        padding: 5,
+    },
+    lockIcon: {
+        marginLeft: 6,
+        fontSize: 16,
+    },
     container: {
         width: '100%',
         position: 'relative',

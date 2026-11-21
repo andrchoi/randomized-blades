@@ -78,11 +78,11 @@ export function itemPicker(
                 </Picker>
             </Host>
 
-            <View style={{ flexDirection: "row", alignItems: "center", padding: 5 }}>
+            <View style={{ flexDirection: "row", alignItems: "center", padding: 5, alignSelf: "flex-start" }}>
                 <Host matchContents>
                     <Switch value={field.locked} onValueChange={field.setLocked} />
                 </Host>
-                <Text>🔒</Text>
+                <Text style={{ marginLeft: 6, fontSize: 16 }}>🔒</Text>
             </View>
         </View>
     );
@@ -200,10 +200,9 @@ export function SavedTextCardManager({
                         <View style={styles.deleteButtonWrapper}>
                             <Button title="✕" color="#ff5252" onPress={() => handleDelete(item.id)} />
                         </View>
-                        <i style={{ position: 'absolute', top: 4, left: 4 }}>
+                        <Text style={{ position: 'absolute', top: 4, left: 4, fontStyle: 'italic' }}>
                             {`Saved at ${item.timestamp}`}
-                        </i>
-                        {/* // render the formattedContent (string) of the saved card, and convert it to properly display HTML tags */}
+                        </Text>
                         <Text style={{ color: "#ccc" }}>{item.formattedContent}</Text>
                     </View>
                 )}
