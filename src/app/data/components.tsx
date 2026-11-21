@@ -1,6 +1,6 @@
-import { Host, Picker, Switch, Text } from "@expo/ui";
+import { Host, Picker, Switch } from "@expo/ui";
 import { Dispatch, SetStateAction, useEffect, useState } from "react";
-import { Button, FlatList, StyleSheet, View } from "react-native";
+import { Button, FlatList, StyleSheet, Text, View } from "react-native";
 import { rollOnTable } from "./chance";
 import { clearSavedCards, getSavedCards, prependSavedCard, removeSavedCard } from "./storage";
 
@@ -204,7 +204,7 @@ export function SavedTextCardManager({
                             {`Saved at ${item.timestamp}`}
                         </i>
                         {/* // render the formattedContent (string) of the saved card, and convert it to properly display HTML tags */}
-                        <Text>{item.formattedContent}</Text>
+                        <Text style={{ color: "#ccc" }}>{item.formattedContent}</Text>
                     </View>
                 )}
             />

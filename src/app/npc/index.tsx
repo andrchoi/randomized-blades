@@ -6,7 +6,7 @@ import { fNames, gendersList, genderTable, goalsList, goalsTable, HERITAGES, her
 function NPCRoller() {
     const sentenceStyle = [
         styles.sentence,
-        { color: "#fff" },
+        { color: "#ccc" },
     ];
 
     const fields = {
