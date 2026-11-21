@@ -1,5 +1,5 @@
-import { Picker, Switch, Text } from "@expo/ui";
-import { Dispatch, ReactElement, SetStateAction, useState } from "react";
+import { Host, Picker, Switch, Text } from "@expo/ui";
+import { Dispatch, SetStateAction, useEffect, useState } from "react";
 import { Button, FlatList, StyleSheet, View } from "react-native";
 import { rollOnTable } from "./chance";
 import { clearSavedCards, getSavedCards, prependSavedCard, removeSavedCard } from "./storage";
@@ -62,22 +62,26 @@ export function itemPicker(
 ) {
     return (
         <View>
-            <Picker
-                selectedValue={field.value}
-                onValueChange={field.setValue}
-                enabled={!field.locked}
-            >
-                {field.value.startsWith("(") && (
-                    <Picker.Item label={field.value} value="" />
-                )}
+            <Host matchContents={{ vertical: true }}>
+                <Picker
+                    selectedValue={field.value}
+                    onValueChange={field.setValue}
+                    enabled={!field.locked}
+                >
+                    {field.value.startsWith("(") && (
+                        <Picker.Item label={field.value} value="" />
+                    )}
 
-                {optionList.map((item, index) => (
-                    <Picker.Item key={index} label={item} value={item} />
-                ))}
-            </Picker>
+                    {optionList.map((item, index) => (
+                        <Picker.Item key={index} label={item} value={item} />
+                    ))}
+                </Picker>
+            </Host>
 
             <View style={{ flexDirection: "row", alignItems: "center", padding: 5 }}>
-                <Switch value={field.locked} onValueChange={field.setLocked} />
+                <Host matchContents>
+                    <Switch value={field.locked} onValueChange={field.setLocked} />
+                </Host>
                 <Text>🔒</Text>
             </View>
         </View>
@@ -125,10 +129,18 @@ export function SavedTextCardManager({
     const [savedCards, setSavedCards] = useState<SavedCard[]>([]);
     const storageKey = "saved" + itemTypeKey + "s";
 
-    // get saved cards from AsyncStorage when the component mounts
-    useState(() => {
-        getSavedCards(storageKey).then((cards) => setSavedCards(cards));
-    });
+    useEffect(() => {
+        let isMounted = true;
+        getSavedCards(storageKey).then((cards) => {
+            if (isMounted) {
+                setSavedCards(cards);
+            }
+        });
+
+        return () => {
+            isMounted = false;
+        };
+    }, [storageKey]);
 
     const handleSave = () => {
         const newCard = generateSavedCard(fields, cardFormat);
