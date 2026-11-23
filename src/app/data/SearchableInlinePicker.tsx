@@ -21,7 +21,7 @@ export interface SearchableInlinePickerProps {
     maxDropdownHeight?: number;
 }
 
-export function SearchableInlinePicker({
+export default function SearchableInlinePicker({
     optionList,
     field,
     placeholder = 'Search or select...',
