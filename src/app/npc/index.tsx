@@ -1,6 +1,6 @@
 import { ScrollView, StyleSheet, Text, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
-import { itemPicker, RollerControls, SavedTextCardManager } from "../data/components";
+import { ItemPicker, RollerControls, SavedTextCardManager } from "../data/components";
 import { useLockableField } from "../data/helpers";
 import { fNames, gendersList, genderTable, goalsList, goalsTable, HERITAGES, heritagesList, heritageTable, interestsList, interestsTable, lNames, looksList, looksTable, methodsList, methodsTable, professionsList, professionsTable, quirksList, quirksTable, strangeTraits, styleTable, traitsList, traitsTable } from "./npcData";
 
@@ -39,27 +39,27 @@ function NPCRoller() {
             <RollerControls fields={fields} itemTypeKey="NPC" />
 
             <View style={styles.container}>
-                {itemPicker(fNames, fields.firstName)}
-                {itemPicker(lNames, fields.lastName)}
+                {ItemPicker(fNames, fields.firstName)}
+                {ItemPicker(lNames, fields.lastName)}
             </View>
 
             <View style={styles.container}>
                 <Text style={sentenceStyle}>
-                    {fields.firstName.value} {fields.lastName.value} is a(n) {itemPicker(gendersList, fields.gender)} {itemPicker(heritagesList, fields.heritage)},
-                    with {itemPicker(looksList, fields.look)} looks and styles with {itemPicker(styleTable, fields.style)}.
+                    {fields.firstName.value} {fields.lastName.value} is {ItemPicker(gendersList, fields.gender)} {ItemPicker(heritagesList, fields.heritage)},
+                    with {ItemPicker(looksList, fields.look)} looks and styles with {ItemPicker(styleTable, fields.style)}.
                 </Text>
                 {(fields.heritage.value === HERITAGES.Tycherosi) &&
                     <Text style={sentenceStyle}>
-                        As a {HERITAGES.Tycherosi}, {fields.firstName.value}'s strange bloodline manifests in: {itemPicker(strangeTraits, fields.strangeTraits)}
+                        As a {HERITAGES.Tycherosi}, {fields.firstName.value}'s strange bloodline manifests in: {ItemPicker(strangeTraits, fields.strangeTraits)}
                     </Text>
                 }
             </View>
             <View style={styles.container}>
                 <Text style={sentenceStyle}>
-                    {fields.firstName.value}'s profession is {itemPicker(professionsList, fields.profession)},
-                    has goals related to {itemPicker(goalsList, fields.goals)} and their preferred method is {itemPicker(methodsList, fields.methods)}
-                    . {fields.firstName.value} presents as {itemPicker(traitsList, fields.traits)}, is interested in {itemPicker(interestsList, fields.interests)},
-                    and has/is {itemPicker(quirksList, fields.quirks)}.
+                    {fields.firstName.value}'s profession is {ItemPicker(professionsList, fields.profession)},
+                    has goals related to {ItemPicker(goalsList, fields.goals)} and their preferred method is {ItemPicker(methodsList, fields.methods)}
+                    . {fields.firstName.value} presents as {ItemPicker(traitsList, fields.traits)},
+                    is interested in {ItemPicker(interestsList, fields.interests)}, and {ItemPicker(quirksList, fields.quirks)}.
                 </Text>
             </View>
 

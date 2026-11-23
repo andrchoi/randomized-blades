@@ -23,11 +23,11 @@ export const heritageTable: RollTableEntry<string>[] = [
 ]
 
 export const genderTable: RollTableEntry<string>[] = [
-    "man",
-    "man",
-    "woman",
-    "woman",
-    ["ambiguous", "concealed"]
+    "a man",
+    "a man",
+    "a woman",
+    "a woman",
+    ["an ambiguous", "a concealed"]
     // on this list of 5 items, a reroll occurs if a 6 is rolled on a d6
 ]
 
@@ -39,10 +39,10 @@ export const looksTable: RollTableEntry<string>[] = [
     ["cute", "plain", "old", "young", "stylish", "strange"],
     [
         ["disfigured", "maimed"],
-        ["glasses", "a monacle"],
-        ["prosthetic","crippled"],
-        ["long hair","a beard","a wig"],
-        ["shorn","bald"],
+        ["bespectacled", "monocled"],
+        ["prosthetic-limbed", "crippled"],
+        ["long-haired", "bearded", "wigged"],
+        ["shorn", "bald"],
         "tattooed"
     ],
 ];
@@ -188,43 +188,43 @@ export const gendersList: RollTableEntry<string>[] = flattenTable(genderTable);
 export const looksList: RollTableEntry<string>[] = flattenTable(looksTable);
 
 export const styleTable: RollTableEntry<string>[] = [
-    "tricorn hat",
-    "long coat",
+    "a tricorn hat",
+    "a long coat",
     "hood & veil",
-    "short cloak",
-    "knit cap",
-    "slim jacket",
-    "hooded coat",
+    "a short cloak",
+    "a knit cap",
+    "a slim jacket",
+    "a hooded coat",
     "tall boots",
     "work boots",
     "mask & robes",
     "suit & vest",
-    "collared shirt",
+    "a collared shirt",
     "suspenders",
-    "rough tunic",
+    "a rough tunic",
     "skirt & blouse",
-    "wide belt",
-    "fitted dress",
-    "heavy cloak",
-    "thick greatcoat",
+    "a wide belt",
+    "a fitted dress",
+    "a heavy cloak",
+    "a thick greatcoat",
     "soft boots",
     "loose silks",
     "sharp trousers",
-    "waxed coat",
-    "long scarf",
+    "a waxed coat",
+    "a long scarf",
     "leathers",
-    "eelskin bodysuit",
+    "an eelskin bodysuit",
     "hide & furs",
-    "uniform",
+    "a uniform",
     "tatters",
     "fitted leggings",
-    "apron",
+    "an apron",
     "heavy gloves",
-    "face mask",
-    "tool belt",
+    "a face mask",
+    "a tool belt",
     "crutches",
-    "cane",
-    "wheelchair",
+    "a cane",
+    "a wheelchair"
 ]
 
 export const goalsTable: RollTableEntry<string>[] = [
@@ -236,11 +236,11 @@ export const goalsTable: RollTableEntry<string>[] = [
 export const goalsList: string[] = flattenTable(goalsTable);
 
 export const strangeTraits: RollTableEntry<string>[] = [
-  "eyes (cat, shark, ...)",
+  "weird eyes (cat, shark, ...)",
   "scales",
   "razor-sharp claws",
   "bony protrusions",
-  "lashing tail",
+  "a lashing tail",
   "leathery wings",
   "spines",
   "dripping ichor",
@@ -249,10 +249,10 @@ export const strangeTraits: RollTableEntry<string>[] = [
   "feathers",
   "multiple arms",
   "tentacles",
-  "hard shell",
+  "a hard shell",
   "metallic plates",
-  "lights dim/flare",
-  "plants wither/grow",
+  "lights dimming or flaring",
+  "plants withering or growing"
 ];
 
 export const professionCommon: RollTableEntry<string>[] = [
@@ -265,12 +265,12 @@ export const professionCommon: RollTableEntry<string>[] = [
 ];
 
 export const professionRare: RollTableEntry<string>[] = [
-  ["advocate", "architect", "artist", "author", "bailiff", "apiarist"],
-  ["banker", "bounty hunter", "clockmaker", "courtesan", "furrier", "glass blower"],
-  ["diplomat", "jailer", "jeweler", "leech", "locksmith", "magistrate"],
-  ["musician", "physicker", "plumber", "printer", "scholar", "scribe"],
-  ["sparkwright", "tax collector", "treasurer", "whisper composer", "steward"],
-  ["captain", "spirit warden", "journalist", "explorer", "rail jack", "soldier"]
+  ["an advocate", "an architect", "an artist", "an author", "a bailiff", "an apiarist"],
+  ["a banker", "a bounty hunter", "a clockmaker", "a courtesan", "a furrier", "a glass blower"],
+  ["a diplomat", "a jailer", "a jeweler", "a leech", "a locksmith", "a magistrate"],
+  ["a musician", "a physicker", "a plumber", "a printer", "a scholar", "a scribe"],
+  ["a sparkwright", "a tax collector", "a treasurer", "a whisper", "a composer", "a steward"],
+  ["a captain", "a spirit warden", "a journalist", "an explorer", "a rail jack", "a soldier"]
 ];
 
 export const professionsList: string[] = flattenTable(professionCommon.concat(professionRare));
@@ -282,8 +282,8 @@ export const professionsTable: RollTableEntry<string>[] = [
 ]
 
 export const methodsTable: RollTableEntry<string>[] = [
-  ["violence", "threats", "negotiation", "study", "manipulation", "strategy"],
-  ["theft", "arcane", "commerce", "hard work", ["law", "politics"], "sabotage"],
+  ["violence", "making threats", "negotiation", "study", "manipulation", "strategy"],
+  ["theft", "the arcane", "commerce", "hard work", ["law", "politics"], "sabotage"],
   ["subterfuge", "alchemy", "blackmail", "teamwork", "espionage", "chaos"],
 ];
 
@@ -295,70 +295,70 @@ export const traitsTable: RollTableEntry<string>[] = [
   ["ruthless", "calculating", "defiant", "gracious", "insightful", "dishonest"],
   ["patient", "vicious", "sophisticated", "paranoid", "enthusiastic", "elitist"],
   ["savage", "cooperative", "arrogant", "confident", "vain", "daring"],
-  ["volatile", "candid", "subtle", "melancholy", "enigmatic", "calm"]
+  ["volatile", "candid", "subtle", "melancholic", "enigmatic", "calm"]
 ];
 
 export const traitsList: string[] = flattenTable(traitsTable);
 
 export const interestsTable: RollTableEntry<string>[] = [
   ["fine whiskey, wine, beer", "fine food, restaurants", "fine clothes, jewelry, furs", "fine arts, opera, theater", "painting, drawing, sculpture", "history, legends"],
-  ["architecture, furnishings", "poetry, novels, writing", "pit-fighting, duels", "forgotten gods", "Church of Ecstasy", "Path of Echoes"],
-  ["Weeping Lady, charity", "antiques, artifacts, curios", "horses, riding", "gadgets, new technology", "weapons collector", "music, instruments, dance"],
+  ["architecture, furnishings", "poetry, novels, writing", "pit-fighting, duels", "forgotten gods", "the Church of Ecstasy", "the Path of Echoes"],
+  ["the Weeping Lady, charity", "antiques, artifacts, curios", "horses, riding", "gadgets, new technology", "collecting weapons", "music, instruments, dance"],
   ["hunting, shooting", "cooking, gardening", "gambling, cards, dice", "natural philosophy", "drugs, essences, tobacco", "lovers, romance, trysts"],
-  ["parties, social events", "exploration, adventure", "pets (birds, dogs, cats)", "craft (leatherwork, etc.)", "ships, boating", "politics, journalism"],
-  ["arcane books, rituals", "spectrology, electroplasm", "alchemy, medicine", "essences, alchemy", "demon lore, legends", "pre-cataclysm legends"],
+  ["parties, social events", "exploration, adventure", "pets (birds, dogs, cats)", "crafting (leatherwork, etc.)", "ships, boating", "politics, journalism"],
+  ["arcane books, rituals", "spectrology, electroplasm", "alchemy, medicine", "essences, alchemy", "demon lore, legends", "pre-cataclysm legends"]
 ];
 
 export const interestsList: string[] = flattenTable(interestsTable);
 
 export const quirksTable: RollTableEntry<string>[] = [
   [
-    "superstitious. believes in signs, magic numbers.",
-    "devoted to their family.",
-    "married into important / powerful family.",
+    "is superstitious, believing in signs and magic numbers.",
+    "is devoted to their family.",
+    "married into an important or powerful family.",
     "holds their position to spy for another faction.",
-    "reclusive. prefers to interact via messengers.",
-    "massive debts (to banks / criminals / family)."
+    "is reclusive, preferring to interact via messengers.",
+    "has massive debts (to banks, criminals, or family)."
   ],
   [
-    "blind to flaws in friends, allies, family, etc.",
-    "once hollowed, then restored. immune to spirits.",
-    "has chronic illness that requires frequent care.",
-    "secretly (openly?) controlled by possessing spirit.",
+    "is blind to flaws in friends, allies, and family.",
+    "was once hollowed, then restored, making them immune to spirits.",
+    "has a chronic illness that requires frequent care.",
+    "is secretly (or openly?) controlled by a possessing spirit.",
     "serves a demon’s agenda (knowingly or not).",
-    "proud of heritage, traditions, native language."
+    "is proud of their heritage, traditions, and native language."
   ],
   [
-    "concerned with appearances, gossip, peers.",
-    "drug / alcohol abuser. often impaired by their vice",
+    "is concerned with appearances, gossip, and peers.",
+    "is a drug or alcohol abuser, often impaired by their vice.",
     "holds their position due to blackmail.",
-    "relies on council to make decisions.",
-    "involved with war crimes from the unity war.",
-    "leads a double life using cover identity."
+    "relies on a council to make decisions.",
+    "was involved with war crimes from the Unity War.",
+    "leads a double life using a cover identity."
   ],
   [
-    "black sheep / outcast from family or organization.",
-    "in prison or under noble’s house arrest.",
-    "well-traveled. connections outside doskvol.",
-    "revolutionary. plots against the imperium.",
-    "inherited their position. may not deserve / want it.",
-    "celebrity. popularized in print / song / theater."
+    "is the black sheep or an outcast from their family or organization.",
+    "is in prison or under a noble’s house arrest.",
+    "is well-traveled, with connections outside Doskvol.",
+    "is a revolutionary who plots against the Imperium.",
+    "inherited their position, though they may not deserve or want it.",
+    "is a celebrity, popularized in print, song, or theater."
   ],
   [
-    "scandalous reputation (deserved or not).",
-    "surrounded by sycophants, supplicants, toadies.",
-    "spotless reputation. highly regarded.",
-    "bigoted against culture / belief / social class.",
-    "visionary. holds radical views for future.",
-    "cursed, haunted, harassed by spirits or demon."
+    "has a scandalous reputation (deserved or not).",
+    "is surrounded by sycophants, supplicants, and toadies.",
+    "has a spotless reputation and is highly regarded.",
+    "is bigoted against a certain culture, belief, or social class.",
+    "is a visionary who holds radical views for the future.",
+    "is cursed, haunted, or harassed by spirits or a demon."
   ],
   [
-    "intense, unreasonable phobia or loathing.",
-    "extensive education on every scholarly subject.",
-    "keeps detailed journals, notes, records, ledgers.",
+    "has an intense, unreasonable phobia or loathing.",
+    "has an extensive education on every scholarly subject.",
+    "keeps detailed journals, notes, records, and ledgers.",
     "is blindly faithful to an ideal, group, or tradition.",
-    "deeply traditional. opposed to new ideas.",
-    "a fraud. some important aspect is fabricated."
+    "is deeply traditional and opposed to new ideas.",
+    "is a fraud, with some important aspect of their life fabricated."
   ]
 ];
 
