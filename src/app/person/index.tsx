@@ -2,9 +2,9 @@ import { ScrollView, StyleSheet, Text, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { ItemPicker, RollerControls, SavedTextCardManager } from "../data/components";
 import { useLockableField } from "../data/helpers";
-import { fNames, gendersList, genderTable, goalsList, goalsTable, HERITAGES, heritagesList, heritageTable, interestsList, interestsTable, lNames, looksList, looksTable, methodsList, methodsTable, professionsList, professionsTable, quirksList, quirksTable, strangeTraits, styleTable, traitsList, traitsTable } from "./npcData";
+import { fNames, gendersList, genderTable, goalsList, goalsTable, HERITAGES, heritagesList, heritageTable, interestsList, interestsTable, lNames, looksList, looksTable, methodsList, methodsTable, professionsList, professionsTable, quirksList, quirksTable, strangeTraits, styleTable, traitsList, traitsTable } from "./peopleData";
 
-function NPCRoller() {
+function PersonRoller() {
     const sentenceStyle = [
         styles.sentence,
         { color: "#ccc" },
@@ -26,7 +26,7 @@ function NPCRoller() {
         quirks: { ...useLockableField("(Quirk)"), rollTable: quirksTable }
     };
 
-    const npcCardString: string =
+    const personCardString: string =
         `${fields.firstName.value} ${fields.lastName.value} is a(n) ${fields.gender.value} ${fields.heritage.value}, with ${fields.look.value} looks and styles with ${fields.style.value}. ` +
         `${fields.heritage.value === HERITAGES.Tycherosi
             ? `As a Tycherosi, ${fields.firstName.value}'s strange bloodline manifests in: ${fields.strangeTraits.value}. `
@@ -36,7 +36,7 @@ function NPCRoller() {
 
     return (
         <View style={{ width: '90%', alignSelf: 'center' }}>
-            <RollerControls fields={fields} itemTypeKey="NPC" />
+            <RollerControls fields={fields} itemTypeKey="Person" />
 
             <View style={styles.container}>
                 {ItemPicker(fNames, fields.firstName)}
@@ -63,12 +63,12 @@ function NPCRoller() {
                 </Text>
             </View>
 
-            <SavedTextCardManager fields={fields} itemTypeKey="NPC" cardFormat={npcCardString} />
+            <SavedTextCardManager fields={fields} itemTypeKey="Person" cardFormat={personCardString} />
         </View>
     )
 };
 
-export default function NPC() {
+export default function Person() {
     const insets = useSafeAreaInsets();
 
     return (
@@ -76,7 +76,7 @@ export default function NPC() {
             style={{ backgroundColor: "#000" }}
             contentContainerStyle={{ backgroundColor: "#000", paddingBottom: insets.bottom + 16 }}
         >
-            <NPCRoller />
+            <PersonRoller />
         </ScrollView>
     )
 };

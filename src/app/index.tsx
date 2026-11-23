@@ -11,7 +11,7 @@ export default function Index() {
         { backgroundColor: "#000" },
       ]}
     >
-      <Button title="NPC Generator" onPress={() => router.push("/npc")} />
+      <Button title="Person Generator" onPress={() => router.push("/person")} />
     </View>
   );
 }
