@@ -1,14 +1,10 @@
 import { ScrollView, StyleSheet, Text, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
-import { ItemPicker, RollerControls, SavedTextCardManager } from "../data/components";
+import { ItemPicker, RollerControls, SavedTextCardManager, styles } from "../data/components";
 import { useLockableField } from "../data/helpers";
 import { fNames, gendersList, genderTable, goalsList, goalsTable, HERITAGES, heritagesList, heritageTable, interestsList, interestsTable, lNames, looksList, looksTable, methodsList, methodsTable, professionsList, professionsTable, quirksList, quirksTable, strangeTraits, styleTable, traitsList, traitsTable } from "./peopleData";
 
 function PersonRoller() {
-    const sentenceStyle = [
-        styles.sentence,
-        { color: "#ccc" },
-    ];
 
     const fields = {
         firstName: { ...useLockableField("(Name)"), rollTable: fNames },
@@ -27,42 +23,41 @@ function PersonRoller() {
     };
 
     const personCardString: string =
-        `${fields.firstName.value} ${fields.lastName.value} is a(n) ${fields.gender.value} ${fields.heritage.value}, with ${fields.look.value} looks and styles with ${fields.style.value}. ` +
+        `${fields.firstName.value} ${fields.lastName.value} is ${fields.gender.value} ${fields.heritage.value}, with ${fields.look.value} looks and styles with ${fields.style.value}. ` +
         `${fields.heritage.value === HERITAGES.Tycherosi
             ? `As a Tycherosi, ${fields.firstName.value}'s strange bloodline manifests in: ${fields.strangeTraits.value}. `
             : ""}` +
         `\n\n${fields.firstName.value}'s profession is ${fields.profession.value}, has goals related to ${fields.goals.value} and their preferred method is ${fields.methods.value}. ` +
-        `${fields.firstName.value} presents as ${fields.traits.value}, is interested in ${fields.interests.value}, and has/is ${fields.quirks.value}`;
+        `${fields.firstName.value} presents as ${fields.traits.value}, is interested in ${fields.interests.value}, and ${fields.quirks.value}`;
 
     return (
         <View style={{ width: '90%', alignSelf: 'center' }}>
             <RollerControls fields={fields} itemTypeKey="Person" />
 
             <View style={styles.container}>
-                {ItemPicker(fNames, fields.firstName)}
-                {ItemPicker(lNames, fields.lastName)}
+                <ItemPicker options={fNames} field={fields.firstName} />
+                <ItemPicker options={lNames} field={fields.lastName} />
             </View>
 
             <View style={styles.container}>
-                <Text style={sentenceStyle}>
-                    {fields.firstName.value} {fields.lastName.value} is {ItemPicker(gendersList, fields.gender)} {ItemPicker(heritagesList, fields.heritage)},
-                    with {ItemPicker(looksList, fields.look)} looks and styles with {ItemPicker(styleTable, fields.style)}.
+                <Text style={styles.sentence}>
+                    {fields.firstName.value} {fields.lastName.value} is <ItemPicker options={gendersList} field={fields.gender} /> <ItemPicker options={heritagesList} field={fields.heritage} />,
+                    with <ItemPicker options={looksList} field={fields.look} /> looks and styles with <ItemPicker options={styleTable} field={fields.style} />.
                 </Text>
                 {(fields.heritage.value === HERITAGES.Tycherosi) &&
-                    <Text style={sentenceStyle}>
-                        As a {HERITAGES.Tycherosi}, {fields.firstName.value}'s strange bloodline manifests in: {ItemPicker(strangeTraits, fields.strangeTraits)}
+                    <Text style={styles.sentence}>
+                        As a {HERITAGES.Tycherosi}, {fields.firstName.value}'s strange bloodline manifests in: <ItemPicker options={strangeTraits} field={fields.strangeTraits} />
                     </Text>
                 }
             </View>
             <View style={styles.container}>
-                <Text style={sentenceStyle}>
-                    {fields.firstName.value}'s profession is {ItemPicker(professionsList, fields.profession)},
-                    has goals related to {ItemPicker(goalsList, fields.goals)} and their preferred method is {ItemPicker(methodsList, fields.methods)}
-                    . {fields.firstName.value} presents as {ItemPicker(traitsList, fields.traits)},
-                    is interested in {ItemPicker(interestsList, fields.interests)}, and {ItemPicker(quirksList, fields.quirks)}.
+                <Text style={styles.sentence}>
+                    {fields.firstName.value}'s profession is <ItemPicker options={professionsList} field={fields.profession} />,
+                    has goals related to <ItemPicker options={goalsList} field={fields.goals} /> and their preferred method is <ItemPicker options={methodsList} field={fields.methods} />
+                    . {fields.firstName.value} presents as <ItemPicker options={traitsList} field={fields.traits} />,
+                    is interested in <ItemPicker options={interestsList} field={fields.interests} />, and <ItemPicker options={quirksList} field={fields.quirks} />.
                 </Text>
             </View>
-
             <SavedTextCardManager fields={fields} itemTypeKey="Person" cardFormat={personCardString} />
         </View>
     )
@@ -80,16 +75,3 @@ export default function Person() {
         </ScrollView>
     )
 };
-
-const styles = StyleSheet.create({
-    container: {
-        flexDirection: 'row',
-        flexWrap: 'wrap',
-        alignItems: 'center',
-        padding: 20,
-        gap: 6,
-    },
-    sentence: {
-        fontSize: 18,
-    },
-});
