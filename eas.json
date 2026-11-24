@@ -2,7 +2,11 @@
   "build": {
     "preview": {
       "android": {
-        "buildType": "apk"
+        "buildType": "apk",
+        "env": {
+            "ANDROID_SDK_ROOT": "TODO",
+            "JAVA_HOME": "TODO"
+        }
       }
     },
     "preview2": {
