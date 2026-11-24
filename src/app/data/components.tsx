@@ -14,9 +14,6 @@ export const styles = StyleSheet.create({
     },
     sentence: {
         color: "#ccc",
-        paddingTop: 10,
-        paddingBottom: 10,
-        fontFamily: "System",
     },
 });
 
@@ -343,7 +340,7 @@ export function SavedTextCardManager({
                         }}>
                             {`Saved at ${item.timestamp}`}
                         </Text>
-                        <Text style={{ color: "#ccc" }}>
+                        <Text style={{ color: "#ccc" }} selectable={true}>
                             {item.formattedContent}
                         </Text>
                     </View>
