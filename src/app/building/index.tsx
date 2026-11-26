@@ -24,7 +24,7 @@ function BuildingRoller() {
     };
 
     const buildingCardString: string = 
-        `The building is constructed from ${materials.value} with ${details.value}.` +
+        `The building is constructed from ${materials.value} with ${details.value}. ` +
         `If common, its use is a ${useCommon.value}; if rare, its use is a ${useRare.value}.` +
         `\n\nA notable detail is ${otherDetails.value}, and around it are ${item1.value} and ${item2.value}.`;
 
