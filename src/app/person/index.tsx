@@ -46,7 +46,7 @@ function PersonRoller() {
         `${fields.firstName.value} presents as ${fields.traits.value}, is interested in ${fields.interests.value}, and ${fields.quirks.value}`;
 
     return (
-        <View style={{ width: '90%', alignSelf: 'center' }}>
+        <View style={styles.textContainer}>
             <RollerControls fields={fields} itemTypeKey="Person" />
 
             <View style={styles.container}>

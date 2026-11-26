@@ -15,6 +15,11 @@ export const styles = StyleSheet.create({
     sentence: {
         color: "#ccc",
     },
+    textContainer: {
+        width: '90%',
+        alignSelf: 'center',
+        gap: 16
+    }
 });
 
 interface Field {
