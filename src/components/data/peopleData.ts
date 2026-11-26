@@ -1,5 +1,5 @@
-import { RollTableEntry } from "../data/chance";
-import { flattenTable } from "../data/helpers";
+import { RollTableEntry } from "../chance";
+import { flattenTable } from "../helpers";
 
 export enum HERITAGES {
     "Akorosi" = "Akorosi",
@@ -46,6 +46,24 @@ export const looksTable: RollTableEntry<string>[] = [
         "tattooed"
     ],
 ];
+
+export const heritageData = {
+    name: "Heritage",
+    rollTable: heritageTable,
+    displayItmes: flattenTable(heritageTable)
+};
+
+export const genderData = {
+    name: "Gender",
+    rollTable: genderTable,
+    displayItmes: flattenTable(genderTable)
+};
+
+export const lookData = {
+    name: "Look",
+    rollTable: looksTable,
+    displayItmes: flattenTable(looksTable)
+};
 
 export const fNames: RollTableEntry<string>[] = [
     "Adric",
@@ -181,6 +199,18 @@ export const lNames: RollTableEntry<string>[] = [
     "Welker",
 ]
 
+export const firstNameData = {
+    name: "Name",
+    rollTable: fNames,
+    displayItmes: flattenTable(fNames)
+};
+
+export const lastNameData = {
+    name: "Family Name",
+    rollTable: lNames,
+    displayItmes: flattenTable(lNames)
+};
+
 export const heritagesList: RollTableEntry<string>[] = flattenTable(heritageTable);
 
 export const gendersList: RollTableEntry<string>[] = flattenTable(genderTable);
@@ -227,6 +257,12 @@ export const styleTable: RollTableEntry<string>[] = [
     "a wheelchair"
 ]
 
+export const styleData = {
+    name: "Style",
+    rollTable: styleTable,
+    displayItmes: flattenTable(styleTable)
+};
+
 export const goalsTable: RollTableEntry<string>[] = [
   ["wealth", "power", "authority", ["prestige", "fame"], "control", "knowledge"],
   ["pleasure", "revenge", "freedom", "achievement", "happiness", ["infamy", "fear"]],
@@ -234,6 +270,12 @@ export const goalsTable: RollTableEntry<string>[] = [
 ];
 
 export const goalsList: string[] = flattenTable(goalsTable);
+
+export const goalsData = {
+    name: "Goal",
+    rollTable: goalsTable,
+    displayItmes: goalsList
+};
 
 export const strangeTraits: RollTableEntry<string>[] = [
   "weird eyes (cat, shark, ...)",
@@ -254,6 +296,12 @@ export const strangeTraits: RollTableEntry<string>[] = [
   "lights dimming or flaring",
   "plants withering or growing"
 ];
+
+export const strangeTraitsData = {
+    name: "Demonic Trait",
+    rollTable: strangeTraits,
+    displayItmes: flattenTable(strangeTraits)
+};
 
 export const professionCommon: RollTableEntry<string>[] = [
   ["baker", "barber", "blacksmith", "brewer", "butcher", "carpenter"],
@@ -281,6 +329,12 @@ export const professionsTable: RollTableEntry<string>[] = [
     professionRare
 ]
 
+export const professionData = {
+    name: "Profession",
+    rollTable: professionsTable,
+    displayItmes: professionsList
+};
+
 export const methodsTable: RollTableEntry<string>[] = [
   ["violence", "making threats", "negotiation", "study", "manipulation", "strategy"],
   ["theft", "the arcane", "commerce", "hard work", ["law", "politics"], "sabotage"],
@@ -288,6 +342,12 @@ export const methodsTable: RollTableEntry<string>[] = [
 ];
 
 export const methodsList: string[] = flattenTable(methodsTable);
+
+export const methodsData = {
+    name: "Method",
+    rollTable: methodsTable,
+    displayItmes: methodsList
+};
 
 export const traitsTable: RollTableEntry<string>[] = [
   ["charming", "cold", "cavalier", "brash", "suspicious", "obsessive"],
@@ -300,6 +360,12 @@ export const traitsTable: RollTableEntry<string>[] = [
 
 export const traitsList: string[] = flattenTable(traitsTable);
 
+export const traitsData = {
+    name: "Trait",
+    rollTable: traitsTable,
+    displayItmes: traitsList
+};
+
 export const interestsTable: RollTableEntry<string>[] = [
   ["fine whiskey, wine, beer", "fine food, restaurants", "fine clothes, jewelry, furs", "fine arts, opera, theater", "painting, drawing, sculpture", "history, legends"],
   ["architecture, furnishings", "poetry, novels, writing", "pit-fighting, duels", "forgotten gods", "the Church of Ecstasy", "the Path of Echoes"],
@@ -310,6 +376,12 @@ export const interestsTable: RollTableEntry<string>[] = [
 ];
 
 export const interestsList: string[] = flattenTable(interestsTable);
+
+export const interestsData = {
+    name: "Interest",
+    rollTable: interestsTable,
+    displayItmes: interestsList
+};
 
 export const quirksTable: RollTableEntry<string>[] = [
   [
@@ -363,3 +435,9 @@ export const quirksTable: RollTableEntry<string>[] = [
 ];
 
 export const quirksList: string[] = flattenTable(quirksTable);
+
+export const quirksData = {
+    name: "Quirk",
+    rollTable: quirksTable,
+    displayItmes: quirksList
+};

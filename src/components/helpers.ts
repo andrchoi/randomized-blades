@@ -1,10 +1,26 @@
 import { useState } from "react";
 import { RollTableEntry } from "./chance";
 
-export function useLockableField(initialValue: string) {
+export interface LockableFieldData<T> {
+    name: string;
+    rollTable: RollTableEntry<T>[];
+    displayItmes: T[];
+}
+
+export function useLockableField<T>(
+    initialValue: string,
+    fieldData: LockableFieldData<T>
+) {
     const [value, setValue] = useState(initialValue);
     const [locked, setLocked] = useState(false);
-    return { value, setValue, locked, setLocked };
+
+    return {
+        ...fieldData,
+        value,
+        setValue,
+        locked,
+        setLocked
+    };
 }
 
 export function flattenTable<T>(entries: RollTableEntry<T>[]): T[] {

@@ -1,25 +1,40 @@
-import { ScrollView, StyleSheet, Text, View } from "react-native";
+import { ScrollView, Text, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
-import { ItemPicker, RollerControls, SavedTextCardManager, styles } from "../data/components";
-import { useLockableField } from "../data/helpers";
-import { fNames, gendersList, genderTable, goalsList, goalsTable, HERITAGES, heritagesList, heritageTable, interestsList, interestsTable, lNames, looksList, looksTable, methodsList, methodsTable, professionsList, professionsTable, quirksList, quirksTable, strangeTraits, styleTable, traitsList, traitsTable } from "./peopleData";
+import { ItemPicker, RollerControls, SavedTextCardManager, styles } from "../../components/components";
+import { useLockableField } from "../../components/helpers";
+import {
+    firstNameData,
+    genderData,
+    goalsData,
+    heritageData,
+    HERITAGES,
+    interestsData,
+    lastNameData,
+    lookData,
+    methodsData,
+    professionData,
+    quirksData,
+    strangeTraitsData,
+    styleData,
+    traitsData
+} from "../../components/data/peopleData";
 
 function PersonRoller() {
 
     const fields = {
-        firstName: { ...useLockableField("(Name)"), rollTable: fNames },
-        lastName: { ...useLockableField("(Family Name)"), rollTable: lNames },
-        heritage: { ...useLockableField("(Heritage)"), rollTable: heritageTable },
-        gender: { ...useLockableField("(Gender)"), rollTable: genderTable },
-        look: { ...useLockableField("(Look)"), rollTable: looksTable },
-        style: { ...useLockableField("(Style)"), rollTable: styleTable },
-        strangeTraits: { ...useLockableField("(Demonic Trait)"), rollTable: strangeTraits },
-        profession: { ...useLockableField("(Profession)"), rollTable: professionsTable },
-        goals: { ...useLockableField("(Goal)"), rollTable: goalsTable },
-        methods: { ...useLockableField("(Method)"), rollTable: methodsTable },
-        traits: { ...useLockableField("(Trait)"), rollTable: traitsTable },
-        interests: { ...useLockableField("(Interest)"), rollTable: interestsTable },
-        quirks: { ...useLockableField("(Quirk)"), rollTable: quirksTable }
+        firstName: useLockableField("(Name)", firstNameData),
+        lastName: useLockableField("(Family Name)", lastNameData),
+        heritage: useLockableField("(Heritage)", heritageData),
+        gender: useLockableField("(Gender)", genderData),
+        look: useLockableField("(Look)", lookData),
+        style: useLockableField("(Style)", styleData),
+        strangeTraits: useLockableField("(Demonic Trait)", strangeTraitsData),
+        profession: useLockableField("(Profession)", professionData),
+        goals: useLockableField("(Goal)", goalsData),
+        methods: useLockableField("(Method)", methodsData),
+        traits: useLockableField("(Trait)", traitsData),
+        interests: useLockableField("(Interest)", interestsData),
+        quirks: useLockableField("(Quirk)", quirksData)
     };
 
     const personCardString: string =
@@ -35,27 +50,29 @@ function PersonRoller() {
             <RollerControls fields={fields} itemTypeKey="Person" />
 
             <View style={styles.container}>
-                <ItemPicker options={fNames} field={fields.firstName} />
-                <ItemPicker options={lNames} field={fields.lastName} />
+                <ItemPicker options={firstNameData.displayItmes} field={fields.firstName} />
+                <ItemPicker options={lastNameData.displayItmes} field={fields.lastName} />
             </View>
 
             <View style={styles.container}>
                 <Text style={styles.sentence}>
-                    {fields.firstName.value} {fields.lastName.value} is <ItemPicker options={gendersList} field={fields.gender} /> <ItemPicker options={heritagesList} field={fields.heritage} />,
-                    with <ItemPicker options={looksList} field={fields.look} /> looks and styles with <ItemPicker options={styleTable} field={fields.style} />.
+                    {fields.firstName.value} {fields.lastName.value} is <ItemPicker options={genderData.displayItmes} field={fields.gender} /> <ItemPicker options={heritageData.displayItmes} field={fields.heritage} />,
+                    with <ItemPicker options={lookData.displayItmes} field={fields.look} /> looks and styles with <ItemPicker options={styleData.displayItmes} field={fields.style} />.
                 </Text>
                 {(fields.heritage.value === HERITAGES.Tycherosi) &&
                     <Text style={styles.sentence}>
-                        As a {HERITAGES.Tycherosi}, {fields.firstName.value}'s strange bloodline manifests in: <ItemPicker options={strangeTraits} field={fields.strangeTraits} />
+                        As a {HERITAGES.Tycherosi}, {fields.firstName.value}
+                        {"'"}s strange bloodline manifests in: <ItemPicker options={strangeTraitsData.displayItmes} field={fields.strangeTraits} />
                     </Text>
                 }
             </View>
             <View style={styles.container}>
                 <Text style={styles.sentence}>
-                    {fields.firstName.value}'s profession is <ItemPicker options={professionsList} field={fields.profession} />,
-                    has goals related to <ItemPicker options={goalsList} field={fields.goals} /> and their preferred method is <ItemPicker options={methodsList} field={fields.methods} />
-                    . {fields.firstName.value} presents as <ItemPicker options={traitsList} field={fields.traits} />,
-                    is interested in <ItemPicker options={interestsList} field={fields.interests} />, and <ItemPicker options={quirksList} field={fields.quirks} />.
+                    {fields.firstName.value}
+                    {"'"}s profession is <ItemPicker options={professionData.displayItmes} field={fields.profession} />,
+                    has goals related to <ItemPicker options={goalsData.displayItmes} field={fields.goals} /> and their preferred method is <ItemPicker options={methodsData.displayItmes} field={fields.methods} />
+                    . {fields.firstName.value} presents as <ItemPicker options={traitsData.displayItmes} field={fields.traits} />,
+                    is interested in <ItemPicker options={interestsData.displayItmes} field={fields.interests} />, and <ItemPicker options={quirksData.displayItmes} field={fields.quirks} />.
                 </Text>
             </View>
             <SavedTextCardManager fields={fields} itemTypeKey="Person" cardFormat={personCardString} />
