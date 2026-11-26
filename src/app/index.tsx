@@ -12,6 +12,7 @@ export default function Index() {
       ]}
     >
       <Button title="Person Generator" onPress={() => router.push("/person")} />
+      <Button title="Building Generator" onPress={() => router.push("/building")} />
     </View>
   );
 }
@@ -21,5 +22,6 @@ const styles = StyleSheet.create({
     flex: 1,
     alignItems: "center",
     justifyContent: "center",
+    gap: 16,
   },
 });
