@@ -33,13 +33,13 @@ function BuildingRoller() {
             <RollerControls fields={fields} itemTypeKey="Building" />
             <Text style={styles.sentence}>
                 The Building is constructed from
-                <ItemPicker options={materialData.displayItmes} field={materials} /> with <ItemPicker options={buildingDetailData.displayItmes} field={details} />.
-                If common, its use is a <ItemPicker options={commonBuildingData.displayItmes} field={useCommon} />;
-                if rare, its use is a <ItemPicker options={rareBuildingData.displayItmes} field={useRare} />.
+                <ItemPicker options={materialData.displayItems} field={materials} /> with <ItemPicker options={buildingDetailData.displayItems} field={details} />.
+                If common, its use is a <ItemPicker options={commonBuildingData.displayItems} field={useCommon} />;
+                if rare, its use is a <ItemPicker options={rareBuildingData.displayItems} field={useRare} />.
             </Text>
             <Text style={styles.sentence}>
-                A notable detail is <ItemPicker options={otherDetailData.displayItmes} field={otherDetails} />,
-                and around it are <ItemPicker options={itemData.displayItmes} field={item1} /> and <ItemPicker options={itemData.displayItmes} field={item2} />.
+                A notable detail is <ItemPicker options={otherDetailData.displayItems} field={otherDetails} />,
+                and around it are <ItemPicker options={itemData.displayItems} field={item1} /> and <ItemPicker options={itemData.displayItems} field={item2} />.
             </Text>
 
             <SavedTextCardManager

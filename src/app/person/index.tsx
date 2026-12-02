@@ -50,29 +50,29 @@ function PersonRoller() {
             <RollerControls fields={fields} itemTypeKey="Person" />
 
             <View style={styles.container}>
-                <ItemPicker options={firstNameData.displayItmes} field={fields.firstName} />
-                <ItemPicker options={lastNameData.displayItmes} field={fields.lastName} />
+                <ItemPicker options={firstNameData.displayItems} field={fields.firstName} />
+                <ItemPicker options={lastNameData.displayItems} field={fields.lastName} />
             </View>
 
             <View style={styles.container}>
                 <Text style={styles.sentence}>
-                    {fields.firstName.value} {fields.lastName.value} is <ItemPicker options={genderData.displayItmes} field={fields.gender} /> <ItemPicker options={heritageData.displayItmes} field={fields.heritage} />,
-                    with <ItemPicker options={lookData.displayItmes} field={fields.look} /> looks and styles with <ItemPicker options={styleData.displayItmes} field={fields.style} />.
+                    {fields.firstName.value} {fields.lastName.value} is <ItemPicker options={genderData.displayItems} field={fields.gender} /> <ItemPicker options={heritageData.displayItems} field={fields.heritage} />,
+                    with <ItemPicker options={lookData.displayItems} field={fields.look} /> looks and styles with <ItemPicker options={styleData.displayItems} field={fields.style} />.
                 </Text>
                 {(fields.heritage.value === HERITAGES.Tycherosi) &&
                     <Text style={styles.sentence}>
                         As a {HERITAGES.Tycherosi}, {fields.firstName.value}
-                        {"'"}s strange bloodline manifests in: <ItemPicker options={strangeTraitsData.displayItmes} field={fields.strangeTraits} />
+                        {"'"}s strange bloodline manifests in: <ItemPicker options={strangeTraitsData.displayItems} field={fields.strangeTraits} />
                     </Text>
                 }
             </View>
             <View style={styles.container}>
                 <Text style={styles.sentence}>
                     {fields.firstName.value}
-                    {"'"}s profession is <ItemPicker options={professionData.displayItmes} field={fields.profession} />,
-                    has goals related to <ItemPicker options={goalsData.displayItmes} field={fields.goals} /> and their preferred method is <ItemPicker options={methodsData.displayItmes} field={fields.methods} />
-                    . {fields.firstName.value} presents as <ItemPicker options={traitsData.displayItmes} field={fields.traits} />,
-                    is interested in <ItemPicker options={interestsData.displayItmes} field={fields.interests} />, and <ItemPicker options={quirksData.displayItmes} field={fields.quirks} />.
+                    {"'"}s profession is <ItemPicker options={professionData.displayItems} field={fields.profession} />,
+                    has goals related to <ItemPicker options={goalsData.displayItems} field={fields.goals} /> and their preferred method is <ItemPicker options={methodsData.displayItems} field={fields.methods} />
+                    . {fields.firstName.value} presents as <ItemPicker options={traitsData.displayItems} field={fields.traits} />,
+                    is interested in <ItemPicker options={interestsData.displayItems} field={fields.interests} />, and <ItemPicker options={quirksData.displayItems} field={fields.quirks} />.
                 </Text>
             </View>
             <SavedTextCardManager fields={fields} itemTypeKey="Person" cardFormat={personCardString} />

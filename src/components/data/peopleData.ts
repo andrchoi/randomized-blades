@@ -349,77 +349,77 @@ const quirksTable: RollTableEntry<string>[] = [
 export const firstNameData = {
     name: "Name",
     rollTable: fNames,
-    displayItmes: flattenTable(fNames)
+    displayItems: flattenTable(fNames)
 };
 
 export const lastNameData = {
     name: "Family Name",
     rollTable: lNames,
-    displayItmes: flattenTable(lNames)
+    displayItems: flattenTable(lNames)
 };
 
 export const genderData = {
     name: "Gender",
     rollTable: genderTable,
-    displayItmes: flattenTable(genderTable)
+    displayItems: flattenTable(genderTable)
 };
 
 export const heritageData = {
     name: "Heritage",
     rollTable: heritageTable,
-    displayItmes: flattenTable(heritageTable)
+    displayItems: flattenTable(heritageTable)
 };
 
 export const strangeTraitsData = {
     name: "Demonic Trait",
     rollTable: strangeTraits,
-    displayItmes: flattenTable(strangeTraits)
+    displayItems: flattenTable(strangeTraits)
 };
 
 export const lookData = {
     name: "Look",
     rollTable: looksTable,
-    displayItmes: flattenTable(looksTable)
+    displayItems: flattenTable(looksTable)
 };
 
 export const styleData = {
     name: "Style",
     rollTable: styleTable,
-    displayItmes: flattenTable(styleTable)
+    displayItems: flattenTable(styleTable)
 };
 
 export const goalsData = {
     name: "Goal",
     rollTable: goalsTable,
-    displayItmes: flattenTable(goalsTable)
+    displayItems: flattenTable(goalsTable)
 };
 
 export const professionData = {
     name: "Profession",
     rollTable: professionsTable,
-    displayItmes: flattenTable(professionsTable)
+    displayItems: flattenTable(professionsTable)
 };
 
 export const methodsData = {
     name: "Method",
     rollTable: methodsTable,
-    displayItmes: flattenTable(methodsTable)
+    displayItems: flattenTable(methodsTable)
 };
 
 export const traitsData = {
     name: "Trait",
     rollTable: traitsTable,
-    displayItmes: flattenTable(traitsTable)
+    displayItems: flattenTable(traitsTable)
 };
 
 export const interestsData = {
     name: "Interest",
     rollTable: interestsTable,
-    displayItmes: flattenTable(interestsTable)
+    displayItems: flattenTable(interestsTable)
 };
 
 export const quirksData = {
     name: "Quirk",
     rollTable: quirksTable,
-    displayItmes: flattenTable(quirksTable)
+    displayItems: flattenTable(quirksTable)
 };

@@ -122,35 +122,35 @@ const itemTable: RollTableEntry<string>[] = [
 export const materialData = {
     name: "Material",
     rollTable: materialTable,
-    displayItmes: flattenTable(materialTable)
+    displayItems: flattenTable(materialTable)
 }
 
 export const buildingDetailData = {
     name: "Detail",
     rollTable: buildingDetailTable,
-    displayItmes: flattenTable(buildingDetailTable)
+    displayItems: flattenTable(buildingDetailTable)
 }
 
 export const commonBuildingData = {
     name: "Use: Common",
     rollTable: useCommon,
-    displayItmes: flattenTable(useCommon)
+    displayItems: flattenTable(useCommon)
 }
 
 export const rareBuildingData = {
     name: "Use: Rare",
     rollTable: useRare,
-    displayItmes: flattenTable(useRare)
+    displayItems: flattenTable(useRare)
 }
 
 export const otherDetailData = {
     name: "Other Detail",
     rollTable: otherDetailTable,
-    displayItmes: flattenTable(otherDetailTable)
+    displayItems: flattenTable(otherDetailTable)
 }
 
 export const itemData = {
     name: "item",
     rollTable: itemTable,
-    displayItmes: flattenTable(itemTable)
+    displayItems: flattenTable(itemTable)
 }

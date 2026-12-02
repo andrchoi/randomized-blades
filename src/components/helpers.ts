@@ -4,7 +4,7 @@ import { RollTableEntry } from "./chance";
 export interface LockableFieldData<T> {
     name: string;
     rollTable: RollTableEntry<T>[];
-    displayItmes: T[];
+    displayItems: T[];
 }
 
 export function useLockableField<T>(
