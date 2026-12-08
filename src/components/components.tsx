@@ -5,6 +5,10 @@ import { rollOnTable, RollTableEntry } from "./chance";
 import { clearSavedCards, getSavedCards, prependSavedCard, removeSavedCard } from "./storage";
 
 export const styles = StyleSheet.create({
+    rollPage: {
+        backgroundColor: "#0e0e0e",
+        minHeight: "100%",
+    },
     container: {
         flexDirection: 'row',
         flexWrap: 'wrap',

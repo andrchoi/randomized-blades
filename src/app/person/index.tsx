@@ -85,9 +85,10 @@ export default function Person() {
 
     return (
         <ScrollView
-            style={{ backgroundColor: "#000" }}
-            contentContainerStyle={{ backgroundColor: "#000", paddingBottom: insets.bottom + 16 }}
-        >
+            contentContainerStyle={[
+                styles.rollPage,
+                { paddingBottom: insets.bottom + 16 }
+            ]}          >
             <PersonRoller />
         </ScrollView>
     )
