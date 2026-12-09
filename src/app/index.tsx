@@ -15,6 +15,7 @@ export default function Index() {
       <Button title="Building Generator" onPress={() => router.push("/building")} />
       <Button title="Street Generator" onPress={() => router.push("/street")} />
       <Button title="Cult Generator" onPress={() => router.push("/cults")} />
+      <Button title="Devil Generator" onPress={() => router.push("/devils")} />
     </View>
   );
 }
