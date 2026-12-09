@@ -12,6 +12,7 @@ export default function Index() {
       ]}
     >
       <Button title="Person Generator" onPress={() => router.push("/person")} />
+      <Button title="Score Generator" onPress={() => router.push("/score")} />
       <Button title="Building Generator" onPress={() => router.push("/building")} />
       <Button title="Street Generator" onPress={() => router.push("/street")} />
       <Button title="Cult Generator" onPress={() => router.push("/cults")} />
